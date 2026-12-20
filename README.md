@@ -4,7 +4,7 @@
 
 Componente JavaFX que muestra una ventana de login y valida al usuario contra una tabla de una base de datos MySQL, local o remota. Está dirigido a desarrolladores que quieran añadir un login a una aplicación JavaFX sin escribir la interfaz ni la consulta.
 
-La ventana incluye el botón **Configurar conexión**, donde se indican el host, el puerto, la base de datos, la tabla, el usuario y la contraseña de MySQL. No hace falta modificar el código. Valores por defecto: `localhost`, `3306`, `employees`, tabla `employees` y usuario `dad`.
+La ventana incluye el botón **Configurar conexión**, donde se indican el host, el puerto, la base de datos, la tabla, el usuario y la contraseña de MySQL. No hace falta modificar el código. Los datos se guardan para las siguientes sesiones (la contraseña, sin cifrar, en las preferencias de Java del usuario). Valores por defecto: `localhost`, `3306`, `employees`, tabla `employees` y usuario `dad`.
 
 El usuario escrito se compara con la columna `first_name` y la contraseña con la columna `last_name` de la tabla configurada.
 
@@ -18,8 +18,8 @@ El usuario escrito se compara con la columna `first_name` y la contraseña con l
 
 ## Dependencias
 
-- JDK 25 o superior (el JAR está compilado con JDK 25).
-- JavaFX SDK 25, módulos `javafx.controls` y `javafx.fxml`.
+- JDK 21 o superior (compilado con `--release 21`).
+- JavaFX SDK 21 o superior, módulos `javafx.controls` y `javafx.fxml`.
 - MySQL Connector/J 26.7.0 (`lib/mysql-connector-j-26.7.0.jar`).
 - Servidor MySQL con la base de datos y la tabla a usar. La tabla debe tener las columnas `first_name` y `last_name`.
 
@@ -65,7 +65,7 @@ Javadoc de las clases en `doc/index.html`.
 `tests/MySQLTest.java` prueba la validación del usuario ante errores habituales al escribirlo: nombre o contraseña incorrectos, campos vacíos, valores intercambiados y comilla simple.
 
 - Librerías: JUnit 4.13.2 y Hamcrest 1.3 (descargables de Maven Central). Los dos `.jar` se dejan en la carpeta del repositorio.
-- Requisitos: MySQL en `localhost` con la base de datos `employees` y el usuario `dad` (valores por defecto).
+- Requisitos: acceso al MySQL configurado (por defecto `localhost`, `employees`, usuario `dad`). Sin conexión, los tests se omiten.
 
 ```
 javac -cp loginapp.jar:lib/mysql-connector-j-26.7.0.jar:junit-4.13.2.jar:hamcrest-core-1.3.jar -d out tests/MySQLTest.java
